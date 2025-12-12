@@ -1,0 +1,75 @@
+spring.application.name: trace-job-worker-execution
+spring:
+  main:
+    allow-bean-definition-overriding: true
+logging:
+  level:
+    io:
+      camunda:
+        zeebe:
+          client:
+            job: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{trace_id}] [%X{span_id}] %-5level %logger{36} - %msg%n"
+
+#zeebe.client.cloud.clientSecret: i_like_cookies_with_milk_2025
+#zeebe.client.cloud.authUrl: http://localhost:18080/auth/realms/camunda-platform/protocol/openid-connect/token
+zeebe.client.broker.grpcAddress: http://localhost:26500
+#zeebe.client.broker.restAddress: http://localhost:8080
+zeebe.client.security.plaintext: true
+zeebe:
+  client:
+    worker:
+      threads: 10
+      max-jobs-active: 5
+      override:
+        "[io.camunda.zeebe:userTask]":
+          max-jobs-active: 5
+          timeout: 20000
+          request-timeout: 10000
+    job:
+      timeout: 5s
+    request-timeout: 10s
+
+#spring-boot-starter-camunda-sdk-8.7.14
+#camunda:
+#  client:
+#    zeebe:
+#      execution-threads: 10
+#      override:
+#        "applyToUserTask":
+#          max-jobs-active: 5
+#          timeout: 20000
+#          request-timeout: 10000
+#      defaults:
+#        timeout: 2s
+#        request-timeout: 5s
+#        max-jobs-active: 1
+
+#otel:
+#  traces:
+#    exporter: otlp
+#  instrumentation:
+#    slf4j-mdc:
+#      enabled: true
+#
+
+
+otel:
+  service:
+    name: camunda-8-jobworker
+
+  exporter:
+    otlp:
+      protocol: grpc
+      endpoint: http://localhost:4317
+      headers:
+        api-key: xxxxxxxe63ce132cc4a2a537c7c5017a2FFFFNRAL
+
+  logs:
+    exporter: otlp
+
+  resource:
+    attributes:
+      service.version: 1.0.0
+
