@@ -1,0 +1,23 @@
+
+# application-8_8.yaml
+logging:
+  level:
+    root: INFO
+    io.camunda.zeebe.client: DEBUG
+    io.camunda.client: DEBUG
+    io.grpc: INFO
+    org.springframework.web.reactive.function.client: INFO
+
+camunda:
+  client:
+    mode: self-managed
+    grpc-address: http://localhost:26500
+    rest-address: http://localhost:8081/orchestration
+    prefer-rest-over-grpc: false
+
+    auth:
+      method: oidc
+      client-id: orchestration
+      client-secret: jkn1ZKw57Zpne0umJ5GmK1kKEMpkG4pB
+      token-url: https://keyclk.consulting-sandbox.camunda.cloud/realms/camunda-platform/protocol/openid-connect/token
+      audience: orchestration-api
