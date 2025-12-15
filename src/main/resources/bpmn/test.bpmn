@@ -28,7 +28,7 @@
       <bpmn:sequenceFlow id="Flow_1nbgc9t" sourceRef="Activity_19jsiq9" targetRef="Event_0ttmjud" />
       <bpmn:serviceTask id="Activity_19jsiq9" name="Error occured">
         <bpmn:extensionElements>
-          <zeebe:taskDefinition type="logError" />
+          <zeebe:taskDefinition type="mockError" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_0u5sddw</bpmn:incoming>
         <bpmn:outgoing>Flow_1nbgc9t</bpmn:outgoing>
@@ -51,7 +51,7 @@
       <bpmn:outgoing>Flow_0wrctkn</bpmn:outgoing>
     </bpmn:scriptTask>
     <bpmn:sequenceFlow id="Flow_0wrctkn" sourceRef="Activity_1742kxr" targetRef="Event_1sjamse" />
-    <bpmn:sequenceFlow id="Flow_1kci5p2" sourceRef="Activity_1pfe6y2" targetRef="Gateway_1krmvt6" />
+    <bpmn:sequenceFlow id="Flow_1kci5p2" sourceRef="Activity_1pfe6y2" targetRef="Activity_0hpo47a" />
     <bpmn:serviceTask id="Activity_1pfe6y2" name="Approve Documents">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="approveDocuments" />
@@ -82,8 +82,8 @@
     </bpmn:task>
     <bpmn:sequenceFlow id="Flow_1xr3av4" sourceRef="Activity_1y966f8" targetRef="Activity_0jz9vhy" />
     <bpmn:exclusiveGateway id="Gateway_1krmvt6">
-      <bpmn:incoming>Flow_1kci5p2</bpmn:incoming>
       <bpmn:incoming>Flow_1w71wk5</bpmn:incoming>
+      <bpmn:incoming>Flow_1htc3mp</bpmn:incoming>
       <bpmn:outgoing>Flow_0bop3di</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:sequenceFlow id="Flow_0bop3di" sourceRef="Gateway_1krmvt6" targetRef="Event_1p3b20b" />
@@ -95,6 +95,14 @@
       <bpmn:incoming>Flow_1dvs396</bpmn:incoming>
       <bpmn:outgoing>Flow_0tjwi47</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1htc3mp" sourceRef="Activity_0hpo47a" targetRef="Gateway_1krmvt6" />
+    <bpmn:userTask id="Activity_0hpo47a" name="Check Manually">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1kci5p2</bpmn:incoming>
+      <bpmn:outgoing>Flow_1htc3mp</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:textAnnotation id="TextAnnotation_01oe0k7">
       <bpmn:text>Start with different trace id and span id</bpmn:text>
     </bpmn:textAnnotation>
@@ -116,10 +124,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_17hv9t5_di" bpmnElement="Gateway_1fxx8zu">
         <dc:Bounds x="555" y="245" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_060yiz9_di" bpmnElement="Activity_1pfe6y2">
-        <dc:Bounds x="900" y="230" width="100" height="80" />
-        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1k91h0e_di" bpmnElement="Activity_1k91h0e">
         <dc:Bounds x="680" y="80" width="100" height="80" />
@@ -148,6 +152,14 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1atbqc3_di" bpmnElement="Activity_1bhchww" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
         <dc:Bounds x="680" y="230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_060yiz9_di" bpmnElement="Activity_1pfe6y2">
+        <dc:Bounds x="860" y="230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0c00xid_di" bpmnElement="Activity_0hpo47a">
+        <dc:Bounds x="1040" y="230" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0qf5dkd_di" bpmnElement="Activity_1devndk" isExpanded="true">
@@ -200,11 +212,11 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0tjwi47_di" bpmnElement="Flow_0tjwi47">
         <di:waypoint x="780" y="270" />
-        <di:waypoint x="900" y="270" />
+        <di:waypoint x="860" y="270" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1kci5p2_di" bpmnElement="Flow_1kci5p2">
-        <di:waypoint x="1000" y="270" />
-        <di:waypoint x="1205" y="270" />
+        <di:waypoint x="960" y="270" />
+        <di:waypoint x="1040" y="270" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_08n4hr4_di" bpmnElement="Flow_08n4hr4">
         <di:waypoint x="780" y="120" />
@@ -240,6 +252,10 @@
         <dc:Bounds x="220" y="170" width="100" height="55" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1htc3mp_di" bpmnElement="Flow_1htc3mp">
+        <di:waypoint x="1140" y="270" />
+        <di:waypoint x="1205" y="270" />
+      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>
