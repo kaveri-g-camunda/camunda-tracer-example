@@ -12,39 +12,16 @@ logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{trace_id}] [%X{span_id}] %-5level %logger{36} - %msg%n"
 
-#zeebe.client.cloud.clientSecret: i_like_cookies_with_milk_2025
-#zeebe.client.cloud.authUrl: http://localhost:18080/auth/realms/camunda-platform/protocol/openid-connect/token
-zeebe.client.broker.grpcAddress: http://localhost:26500
-#zeebe.client.broker.restAddress: http://localhost:8080
-zeebe.client.security.plaintext: true
-zeebe:
-  client:
-    worker:
-      threads: 10
-      max-jobs-active: 5
-      override:
-        "[io.camunda.zeebe:userTask]":
-          max-jobs-active: 5
-          timeout: 20000
-          request-timeout: 10000
-    job:
-      timeout: 5s
-    request-timeout: 10s
-
 #spring-boot-starter-camunda-sdk-8.7.14
-#camunda:
-#  client:
-#    zeebe:
-#      execution-threads: 10
-#      override:
-#        "applyToUserTask":
-#          max-jobs-active: 5
-#          timeout: 20000
-#          request-timeout: 10000
-#      defaults:
-#        timeout: 2s
-#        request-timeout: 5s
-#        max-jobs-active: 1
+camunda:
+  client:
+    mode: self-managed
+    zeebe:
+      enabled: true
+      grpc-address: http://localhost:26500
+      prefer-rest-over-grpc: false
+      audience: zeebe-api
+      scope: # optional
 
 #otel:
 #  traces:
